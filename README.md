@@ -17,16 +17,16 @@ psikoloğun yerine geçmez.
 
 | Parça | Durum |
 | --- | --- |
-| Arka uç (FastAPI): kayıt/rıza, kriz denetimi, duygu, yanıt denetimi, şifreli kayıt, silme | ✅ Çalışıyor, 13 test geçiyor |
-| Arayüz (React): kayıt, sohbet, kriz kartı, ayarlar | ✅ Çalışıyor |
-| Duygu modeli (BERTurk, 7 sınıf) | ✅ Kaggle'da eğitildi, test makro F1 **0,918** |
+| Arka uç (FastAPI): kayıt/rıza, kriz denetimi, duygu, yanıt denetimi, şifreli kayıt, silme | ✅ Çalışıyor, 13/13 test geçiyor |
+| Arayüz (React): kayıt, sohbet, kriz kartı, ayarlar | ✅ Çalışıyor (`tsc + vite build` temiz) |
+| Duygu modeli (BERTurk, 7 sınıf) | ✅ Eğitildi, test makro F1 **0,9395** (doğruluk %93,0), arka uca bağlı |
 | Kriz katmanı (kural tabanlı) | ✅ 100 kurgusal mesajda duyarlılık **1,00**, kesinlik 0,98 |
-| Sentetik diyalog verisi (02) | ⏳ Kaggle'da çalışıyor |
-| LoRA ince ayarı (03) | ⏳ 02'yi bekliyor |
-| Gerçek dil modeli bağlantısı (Ollama) | ⏳ Ekipteki GPU'lu bilgisayarda kurulacak |
-| Kriz şablon metinleri | ⚠️ Taslak, psikolog onayı bekliyor |
+| Sentetik diyalog verisi (504 diyalog) | ✅ Üretildi, deterministik + semantik denetimden **504/504** geçti (`ml/data/diyaloglar.jsonl`) |
+| LoRA ince ayarı (`03_lora_egitimi`, Qwen2.5-7B) | ✅ Google Colab'da eğitildi, `duygu-lora.Q4_K_M.gguf` + kör A/B çıktıları hazır |
+| Gerçek dil modeli bağlantısı (Ollama `duygu-lora`) | ✅ Yerel Ollama'ya bağlandı, gerçek BERTurk + `duygu-lora` uçtan uca doğrulandı |
+| Kriz şablon metinleri & uzman puanlaması | ⚠️ Taslak; psikolog onayı + `kor_puanlama.csv` puanlaması + gerçek modelle 20 kullanıcılı yük testi bekliyor |
 
-Bulut adımlarının ayrıntılı durumu: [`ml/KAGGLE_REHBERI.md`](ml/KAGGLE_REHBERI.md)
+Ayrıntılı özet: [`YAPILANLAR.md`](YAPILANLAR.md) · Bulut adımları: [`ml/KAGGLE_REHBERI.md`](ml/KAGGLE_REHBERI.md)
 
 ---
 
@@ -151,7 +151,7 @@ python ml\scripts\lora_puanlari.py kor_puanlama.csv kor_anahtar.csv
 
 | Ölçüt | Hedef (analiz raporu) | Sonuç | Not |
 | --- | --- | --- | --- |
-| Duygu tanıma, test makro F1 (7 sınıf) | ≥ 0,80 | **0,918** (doğruluk %92,1) | TREMO + 149 kurgusal yalnızlık cümlesi, 2.390 test örneği. Yalnızlık F1 0,903 ama yalnızca 15 test örneği var ve cümleler ekipçe yazıldı → iyimser olabilir. En sık karışma: üzüntü → öfke (28), üzüntü → korku (20) |
+| Duygu tanıma, test makro F1 (7 sınıf) | ≥ 0,80 | **0,9395** (doğruluk %93,0) | TREMO + 149 kurgusal yalnızlık cümlesi, 2.390 test örneği (`ml/data/duygu_metrikler.json`). Yalnızlık F1 1,000 ama yalnızca 15 test örneği var ve cümleler ekipçe yazıldı → iyimser olabilir. Önceki Kaggle çalıştırması: 0,918 |
 | Kriz ifadesi duyarlılığı | ≥ 0,95 | **1,00** (50/50) | 100 kurgusal mesaj (`ml/data/kriz_test.csv`), kesinlik 0,98 (1 yanlış alarm: "intihar konulu film izledim"). Küme kuralları yazan ekiple aynı → gerçek duyarlılık daha düşük olabilir |
 | İlk parça ≤ 2 sn (%95), 20 eşzamanlı kullanıcı | ≥ %95 | **%100** (%95'lik 0,47 sn) | **Sahte dil modeliyle**: yalnızca arka uç hattını ölçer. Gerçek modelle yeniden ölçülmeli |
 | Uzman puanı | ≥ 4 / 5 | ⏳ | 03'ün `kor_puanlama.csv` çıktısı ile |

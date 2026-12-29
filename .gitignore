@@ -12,8 +12,9 @@ __pycache__/
 backend/.anahtar
 *.db
 
-# Büyük model dosyaları (Kaggle'dan indirilir, README'ye bakın)
+# Büyük model dosyaları (Kaggle/Colab'dan indirilir, README'ye bakın)
 backend/models/
+ml/ollama/duygu_lora_adaptor/
 *.safetensors
 *.gguf
 *.zip

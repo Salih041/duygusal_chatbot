@@ -1,0 +1,69 @@
+{
+  "test_makro_f1": 0.9395,
+  "test_dogruluk": 0.9301,
+  "test_ornek": 2390,
+  "egitim_ornek": 19949,
+  "sure_dk": 13.62,
+  "cihaz": "mps",
+  "test_30_dogru": 23,
+  "cpu_ms_per_msg": 96.4,
+  "sinif_raporu": {
+    "mutluluk": {
+      "precision": 0.9436325678496869,
+      "recall": 0.9495798319327731,
+      "f1-score": 0.9465968586387434,
+      "support": 476.0
+    },
+    "korku": {
+      "precision": 0.927860696517413,
+      "recall": 0.9713541666666666,
+      "f1-score": 0.9491094147582697,
+      "support": 384.0
+    },
+    "ofke": {
+      "precision": 0.9068736141906873,
+      "recall": 0.9191011235955057,
+      "f1-score": 0.9129464285714286,
+      "support": 445.0
+    },
+    "uzuntu": {
+      "precision": 0.9242761692650334,
+      "recall": 0.9021739130434783,
+      "f1-score": 0.9130913091309131,
+      "support": 460.0
+    },
+    "tiksinme": {
+      "precision": 0.9555555555555556,
+      "recall": 0.940625,
+      "f1-score": 0.9480314960629921,
+      "support": 320.0
+    },
+    "saskinlik": {
+      "precision": 0.9247311827956989,
+      "recall": 0.8896551724137931,
+      "f1-score": 0.9068541300527241,
+      "support": 290.0
+    },
+    "yalnizlik": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 15.0
+    },
+    "accuracy": 0.9301255230125522,
+    "macro avg": {
+      "precision": 0.9404185408820107,
+      "recall": 0.9389270296646023,
+      "f1-score": 0.939518519602153,
+      "support": 2390.0
+    },
+    "weighted avg": {
+      "precision": 0.9301854505123176,
+      "recall": 0.9301255230125522,
+      "f1-score": 0.9299912382214103,
+      "support": 2390.0
+    }
+  },
+  "model": "dbmdz/bert-base-turkish-cased",
+  "tur": 3
+}

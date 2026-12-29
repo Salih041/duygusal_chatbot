@@ -1,14 +1,75 @@
 # %% [markdown]
 # # 01 · Duygu tanıma modeli (BERTurk, 7 sınıf)
 #
-# **Kaggle ayarları (sağ panel):** Accelerator = GPU T4 · Internet = On ·
-# Add Input = `mansuralp/tremo` ve kendi `chatbot-veri` veri setin.
+# **Google Colab (önerilen) veya Kaggle uyumludur.**
 #
-# Sonra **Run All**. Yaklaşık 20-40 dakika sürer.
-# Çıktı: `/kaggle/working/duygu_modeli.zip` ve `metrikler.json` (sağdaki Output bölümünden indir).
+# ### Google Colab hızlı başlangıç (~3-5 dakika)
+# 1. Çalışma zamanı → Çalışma zamanı türünü değiştir → **GPU (T4 / L4 / A100)** seçin.
+# 2. **Run All** çalıştırın.
+#    - `mansuralp/tremo` veri seti `kagglehub` ile otomatik indirilir.
+#    - `yalnizlik.csv` bulunamazsa altında **"Dosya Seç"** butonu çıkar (`ml/data/yalnizlik.csv` yükleyin).
+# 3. Eğitim bitince `duygu_modeli.zip` ve `metrikler.json` Google Drive'daki
+#    `duygusal_chatbot_lora/cikti/` klasörüne kaydedilir (ve tarayıcıdan indirilebilir).
+#
+# ### Kaggle ayarları (alternatif)
+# Accelerator = GPU T4 · Internet = On · Add Input = `mansuralp/tremo` ve `chatbot-veri`.
 
 # %%
-import glob, json, os, random, re, shutil, zipfile
+import glob, json, os, random, re, shutil, subprocess, sys, zipfile
+
+COLAB = "google.colab" in sys.modules or (os.path.exists("/content") and not os.path.exists("/kaggle"))
+print("Ortam:", "Google Colab" if COLAB else "Kaggle / Yerel")
+
+if COLAB:
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "kagglehub", "transformers", "accelerate", "scikit-learn"], check=False)
+    DRIVE_BAGLI = False
+    try:
+        from google.colab import drive
+        drive.mount("/content/drive")
+        DRIVE_BAGLI = os.path.exists("/content/drive/MyDrive")
+    except Exception as hata:
+        print("Drive bağlanmadı, /content/cikti kullanılacak:", repr(hata)[:150])
+
+    if DRIVE_BAGLI:
+        DRIVE_KLASOR = "/content/drive/MyDrive/duygusal_chatbot_lora"
+        os.makedirs(DRIVE_KLASOR, exist_ok=True)
+        CIKTI_DIZIN = os.path.join(DRIVE_KLASOR, "cikti")
+        ARAMA_KOKLERI = ["/content", DRIVE_KLASOR]
+    else:
+        CIKTI_DIZIN = "/content/cikti"
+        ARAMA_KOKLERI = ["/content"]
+    os.makedirs(CIKTI_DIZIN, exist_ok=True)
+
+    # TREMO veri setini Kaggle'dan otomatik indir
+    try:
+        import kagglehub
+        tremo_yol = kagglehub.dataset_download("mansuralp/tremo")
+        print("TREMO indirildi:", tremo_yol)
+        ARAMA_KOKLERI.append(tremo_yol)
+    except Exception as hata:
+        print("TREMO otomatik indirilemedi:", repr(hata)[:200])
+
+    # yalnizlik.csv yoksa Colab'da Dosya Seç aç
+    yalnizlik_var = any(
+        glob.glob(os.path.join(k, "**", "*yalnizlik*"), recursive=True)
+        for k in ARAMA_KOKLERI
+    )
+    if not yalnizlik_var:
+        print("yalnizlik.csv bulunamadı — lütfen ml/data/yalnizlik.csv dosyasını seçin:")
+        from google.colab import files
+        yuklenen = files.upload()
+        for ad in yuklenen:
+            hedef = os.path.join("/content", ad)
+            if os.path.abspath(ad) != os.path.abspath(hedef) and os.path.exists(ad):
+                os.replace(ad, hedef)
+else:
+    CIKTI_DIZIN = "/kaggle/working" if os.path.exists("/kaggle") else "./cikti"
+    os.makedirs(CIKTI_DIZIN, exist_ok=True)
+    ARAMA_KOKLERI = ["/kaggle/input", "."]
+
+print("Çıktı dizini:", CIKTI_DIZIN)
+
+# %%
 import numpy as np
 import pandas as pd
 import torch
@@ -24,13 +85,19 @@ YALNIZLIK_COGALTMA = 8   # az sayıdaki yalnızlık örneği eğitimde bu kadar 
 ETIKETLER = ["mutluluk", "korku", "ofke", "uzuntu", "tiksinme", "saskinlik", "yalnizlik"]
 ETIKET_ID = {e: i for i, e in enumerate(ETIKETLER)}
 
-print("GPU:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "YOK - sağ panelden GPU açın!")
+print("GPU:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "YOK - GPU açın!")
 
 # %% [markdown]
 # ## 1. Verileri bul ve oku
 
 # %%
-tum_dosyalar = [p for p in glob.glob("/kaggle/input/**/*", recursive=True) if os.path.isfile(p)]
+tum_dosyalar = []
+for kok in ARAMA_KOKLERI:
+    for p in glob.glob(os.path.join(kok, "**", "*"), recursive=True):
+        if os.path.isfile(p) and not os.path.abspath(p).startswith(os.path.abspath(CIKTI_DIZIN)):
+            if p.lower().rsplit(".", 1)[-1] in ("csv", "xlsx", "xls", "xml", "json", "jsonl", "tsv", "txt"):
+                tum_dosyalar.append(p)
+tum_dosyalar = sorted(set(tum_dosyalar))
 print("Bulunan girdi dosyaları:")
 for p in tum_dosyalar:
     print("  ", p)
@@ -83,6 +150,10 @@ def sutun_bul(df, adaylar):
 
 parcalar = []
 for yol in tum_dosyalar:
+    # test_mesajlari, kriz_test, puanlama vb. dosyaları eğitim verisine karıştırma
+    ad_k = os.path.basename(yol).lower()
+    if any(x in ad_k for x in ("test_mesaj", "kriz_test", "puanlama", "karsilastirma", "kor_", "diyalog", "kalite_raporu")):
+        continue
     df = tabloyu_oku(yol)
     if df is None:
         continue
@@ -100,7 +171,7 @@ for yol in tum_dosyalar:
     print(f"Okundu: {yol}  ({len(p)} satır)")
     parcalar.append(p)
 
-assert parcalar, "Hiç veri okunamadı. Sağ panelden TREMO ve chatbot-veri eklendi mi?"
+assert parcalar, "Hiç veri okunamadı. TREMO ve yalnizlik.csv mevcut mu?"
 veri = pd.concat(parcalar, ignore_index=True)
 veri["text"] = veri["text"].str.strip()
 veri = veri[veri["text"].str.len() > 2].drop_duplicates(subset=["text"])
@@ -165,7 +236,7 @@ def metrik(p):
 
 import inspect, math
 toplam_adim = math.ceil(len(egitim) / 32) * TUR
-ortak = dict(output_dir="/kaggle/working/ckpt", per_device_train_batch_size=32, per_device_eval_batch_size=64,
+ortak = dict(output_dir="/tmp/duygu_ckpt", per_device_train_batch_size=32, per_device_eval_batch_size=64,
              learning_rate=3e-5, num_train_epochs=TUR, weight_decay=0.01, warmup_steps=int(toplam_adim * 0.1),
              save_strategy="epoch", load_best_model_at_end=True, metric_for_best_model="makro_f1",
              save_total_limit=1, fp16=torch.cuda.is_available(), logging_steps=50, report_to="none", seed=SEED)
@@ -206,22 +277,28 @@ for cumle in ["Bu şehre geldiğimden beri kimseyle konuşamadım.",
 # ## 5. Kaydet ve paketle
 
 # %%
-CIKTI = "/kaggle/working/duygu_modeli"
+CIKTI = "/tmp/duygu_modeli"
 trainer.save_model(CIKTI)
 tok.save_pretrained(CIKTI)
 with open(f"{CIKTI}/etiketler.json", "w", encoding="utf-8") as f:
     json.dump(ETIKETLER, f, ensure_ascii=False)
 metrikler = {"test_makro_f1": makro, "test_ornek": len(test), "egitim_ornek": len(egitim),
              "sinif_raporu": rapor, "model": MODEL_ADI, "tur": TUR}
-with open("/kaggle/working/metrikler.json", "w", encoding="utf-8") as f:
+with open(os.path.join(CIKTI_DIZIN, "metrikler.json"), "w", encoding="utf-8") as f:
     json.dump(metrikler, f, ensure_ascii=False, indent=2)
-shutil.make_archive("/kaggle/working/duygu_modeli", "zip", CIKTI)
-shutil.rmtree("/kaggle/working/ckpt", ignore_errors=True)
-print("Hazır: /kaggle/working/duygu_modeli.zip  ->  sağdaki Output bölümünden indir.")
+zip_taban = os.path.join(CIKTI_DIZIN, "duygu_modeli")
+shutil.make_archive(zip_taban, "zip", CIKTI)
+shutil.rmtree("/tmp/duygu_ckpt", ignore_errors=True)
+shutil.rmtree(CIKTI, ignore_errors=True)
+print(f"Hazır: {zip_taban}.zip")
 
 # %% [markdown]
-# ## 6. İndirme bağlantısı (sağdaki Output bölümünden indirme takılırsa)
+# ## 6. İndirme (Colab veya Kaggle)
 
 # %%
-from IPython.display import FileLink
-FileLink("duygu_modeli.zip")
+if COLAB:
+    from google.colab import files
+    files.download(f"{zip_taban}.zip")
+else:
+    from IPython.display import FileLink
+    FileLink("duygu_modeli.zip")

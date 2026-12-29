@@ -1,0 +1,202 @@
+{
+  "total_shards": 14,
+  "total_clean": 504,
+  "total_rejected": 0,
+  "rejection_reasons": {},
+  "emotion_distribution": {
+    "mutluluk": 72,
+    "korku": 72,
+    "ofke": 72,
+    "uzuntu": 72,
+    "tiksinme": 72,
+    "saskinlik": 72,
+    "yalnizlik": 72
+  },
+  "intensity_distribution": {
+    "hafif": 168,
+    "orta": 168,
+    "yoğun": 168
+  },
+  "topic_distribution": {
+    "sinav": 73,
+    "arkadaslik": 73,
+    "aile": 72,
+    "iliski": 71,
+    "gelecek": 72,
+    "yurt": 72,
+    "maddi": 71
+  },
+  "turn_distribution": {
+    "2": 169,
+    "3": 167,
+    "4": 168
+  },
+  "strategy_distribution": {
+    "duyguyu yansıtma": 761,
+    "onaylama ve güven verme": 700,
+    "soru sorma": 358,
+    "olumlu yeniden çerçeveleme": 337,
+    "yeniden ifade etme": 336,
+    "öneri sunma": 290,
+    "uzman desteğine yönlendirme": 113,
+    "bilgi verme": 50
+  },
+  "assistant_avg_words": 30.6,
+  "assistant_max_words": 80,
+  "top_student_openings_3w": [
+    [
+      "yari zamanli calistigim",
+      4
+    ],
+    [
+      "basvurdugum yaz stajindan",
+      2
+    ],
+    [
+      "okudugum bolume hic",
+      2
+    ],
+    [
+      "oda arkadasim gece",
+      2
+    ],
+    [
+      "eski sevgilim ayrildigimizdan",
+      2
+    ],
+    [
+      "yurttaki oda arkadasim",
+      2
+    ],
+    [
+      "yakin sandigim bir",
+      2
+    ],
+    [
+      "kariyer fuarindaki bir",
+      2
+    ],
+    [
+      "degisim ogrencisi olarak",
+      2
+    ],
+    [
+      "yagmur altinda agir",
+      2
+    ]
+  ],
+  "top_assistant_openings_4w": [
+    [
+      "hic beklemedigin bir anda",
+      4
+    ],
+    [
+      "kendi emeginle kazandigin ilk",
+      2
+    ],
+    [
+      "yeni bir ortama tek",
+      2
+    ],
+    [
+      "uzun bir aradan sonra",
+      2
+    ],
+    [
+      "hem okuyup hem calismak",
+      2
+    ],
+    [
+      "hem hic beklemedigin bir",
+      2
+    ],
+    [
+      "beklentinin ustunde bir not",
+      1
+    ],
+    [
+      "ortalamanin bu kadar ustunde",
+      1
+    ],
+    [
+      "uc denemenin ardindan gelen",
+      1
+    ],
+    [
+      "boyle icten ve kucuk",
+      1
+    ]
+  ],
+  "shard_stats": {
+    "01_mutluluk_a.jsonl": {
+      "ok": 36,
+      "bad": 0,
+      "reasons": {}
+    },
+    "02_korku_a.jsonl": {
+      "ok": 36,
+      "bad": 0,
+      "reasons": {}
+    },
+    "03_ofke_a.jsonl": {
+      "ok": 36,
+      "bad": 0,
+      "reasons": {}
+    },
+    "04_uzuntu_a.jsonl": {
+      "ok": 36,
+      "bad": 0,
+      "reasons": {}
+    },
+    "05_tiksinme_a.jsonl": {
+      "ok": 36,
+      "bad": 0,
+      "reasons": {}
+    },
+    "06_saskinlik_a.jsonl": {
+      "ok": 36,
+      "bad": 0,
+      "reasons": {}
+    },
+    "07_yalnizlik_a.jsonl": {
+      "ok": 36,
+      "bad": 0,
+      "reasons": {}
+    },
+    "08_mutluluk_b.jsonl": {
+      "ok": 36,
+      "bad": 0,
+      "reasons": {}
+    },
+    "09_korku_b.jsonl": {
+      "ok": 36,
+      "bad": 0,
+      "reasons": {}
+    },
+    "10_ofke_b.jsonl": {
+      "ok": 36,
+      "bad": 0,
+      "reasons": {}
+    },
+    "11_uzuntu_b.jsonl": {
+      "ok": 36,
+      "bad": 0,
+      "reasons": {}
+    },
+    "12_tiksinme_b.jsonl": {
+      "ok": 36,
+      "bad": 0,
+      "reasons": {}
+    },
+    "13_saskinlik_b.jsonl": {
+      "ok": 36,
+      "bad": 0,
+      "reasons": {}
+    },
+    "14_yalnizlik_b.jsonl": {
+      "ok": 36,
+      "bad": 0,
+      "reasons": {}
+    }
+  }
+}
