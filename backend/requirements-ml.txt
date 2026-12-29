@@ -1,0 +1,6 @@
+# Duygu modelini (BERTurk) arka uçta gerçekten çalıştırmak için gerekir.
+# Önce: pip install -r requirements.txt
+# CPU için torch yeterlidir (BERT çıkarımı işlemcide hızlıdır).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+transformers>=4.46

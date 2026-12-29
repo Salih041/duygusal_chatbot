@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Gizli ve yerel dosyalar: ASLA GitHub'a gönderilmez
+# - .env: yerel ayarlar
+# - backend/.anahtar: konuşma şifreleme anahtarı
+# - *.db: yerel veri tabanı (kullanıcılar, konuşmalar)
+.env
+backend/.anahtar
+*.db
+
+# Büyük model dosyaları (Kaggle'dan indirilir, README'ye bakın)
+backend/models/
+*.safetensors
+*.gguf
+*.zip
+
+# Kaggle çıktılarını koymak için yerel klasör
+ml/ciktilar/
+
+# Node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Editör / işletim sistemi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

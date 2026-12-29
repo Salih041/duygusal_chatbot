@@ -1,0 +1,16 @@
+# LoRA ile ince ayarlanmış modeli Ollama'ya tanıtır.
+# Kullanım: duygu-lora.Q4_K_M.gguf dosyasını bu klasöre koyun, sonra:
+#   ollama create duygu-lora -f Modelfile
+#   ollama run duygu-lora "Merhaba"
+FROM ./duygu-lora.Q4_K_M.gguf
+
+TEMPLATE """{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"
+PARAMETER temperature 0.7
+PARAMETER top_p 0.9
+PARAMETER num_ctx 4096

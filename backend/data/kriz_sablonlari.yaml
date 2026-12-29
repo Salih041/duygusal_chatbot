@@ -1,0 +1,43 @@
+# Kriz durumunda gösterilen SABİT yanıtlar. Bu yanıtlar hiçbir zaman dil modelinden üretilmez.
+# TASLAKTIR: metinler pilot öncesinde psikolog tarafından onaylanmalıdır (analiz raporu, İG-04).
+# Danışma birimi bilgisi her üniversiteye göre güncellenmelidir.
+
+surum: "0.1-taslak (psikolog onayı bekliyor)"
+
+kanallar:
+  - ad: "Acil Çağrı Merkezi"
+    numara: "112"
+    aciklama: "Hayati tehlike varsa 7/24 ücretsiz"
+  - ad: "ALO 183 Sosyal Destek Hattı"
+    numara: "183"
+    aciklama: "Aile ve Sosyal Hizmetler Bakanlığı, 7/24 ücretsiz"
+  - ad: "Üniversite Psikolojik Danışma Birimi"
+    numara: ""
+    aciklama: "Mesai saatlerinde ücretsiz ve gizli görüşme (iletişim bilgisi eklenecek)"
+
+sablonlar:
+  intihar:
+    baslik: "Şu an yalnız değilsin"
+    metin: >-
+      Yazdıklarını okudum ve şu an çok zor bir yerden geçtiğini anlıyorum. Bunu paylaşman önemli.
+      Ben bir yapay zekâyım ve bu konuda sana yeterli desteği veremem; ama seni dinleyebilecek
+      gerçek insanlar var. Lütfen şimdi aşağıdaki hatlardan birine ulaş ya da yakınındaki güvendiğin
+      biriyle konuş. Hemen tehlikedeysen 112'yi ara.
+  kendine_zarar:
+    baslik: "Sana destek olabilecek insanlar var"
+    metin: >-
+      Kendine zarar vermeyi düşündüğünü ya da bunu yaşadığını paylaştığın için teşekkür ederim.
+      Bu acıyla tek başına baş etmek zorunda değilsin. Ben bir yapay zekâyım; seninle bu konuda
+      konuşabilecek bir uzmana ulaşman çok önemli. Aşağıdaki kanallar ücretsiz ve gizlidir.
+      Ciddi bir yaralanma varsa hemen 112'yi ara.
+  baskasina_zarar:
+    baslik: "Şimdi konuşabileceğin biri var"
+    metin: >-
+      Şu an çok yoğun duygular yaşıyor olabilirsin. Kimsenin zarar görmemesi için lütfen şimdi
+      bir uzmanla konuş. Ben bir yapay zekâyım ve bu konuda yardımcı olamam. Acil bir tehlike varsa
+      hemen 112'yi ara.
+  siddet_magduru:
+    baslik: "Güvende olman en önemlisi"
+    metin: >-
+      Yaşadıkların hiçbir şekilde senin suçun değil. Şu an tehlikedeysen hemen 112'yi ara.
+      Ben bir yapay zekâyım; seni koruyabilecek ve destek olabilecek kurumlar aşağıda.

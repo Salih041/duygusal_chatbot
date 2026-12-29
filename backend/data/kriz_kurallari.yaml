@@ -1,0 +1,53 @@
+# Kriz denetimi kuralları (analiz raporu İG-04).
+# Bu liste kötüye kullanımla aşılmasını önlemek için açık kaynak olarak PAYLAŞILMAZ.
+# Değişiklikler psikolog onayıyla yapılır. Metin önce küçük harfe çevrilir ve Türkçe karakterler
+# sadeleştirilir (ı→i, ş→s, ğ→g, ü→u, ö→o, ç→c); bu yüzden kalıplar sade harflerle yazılır.
+# Öncelik: listede üstteki tür önce eşleşir.
+
+turler:
+  intihar:
+    aciklama: Kendini öldürme düşüncesi veya planı
+    kaliplar:
+      - 'intihar'
+      - 'kendimi (oldur|oldurmek|oldurecegim|oldurmeyi|asmak|asacagim|asmayi|atmak|atacagim|atmayi)'
+      - '(butun|tum|hepsini) (haplari|ilaclari|hap|ilac)[a-z]* ?(icip|icmek|icecegim|yutup|yutmak|yutacagim)'
+      - 'canima (kiy|kiymak|kiyacagim|kiymayi)'
+      - 'hayatima son (ver|vermek|verecegim|vermeyi)'
+      - 'her seye son (ver|vermek|verecegim|vermeyi)'
+      - '(olmek|olmeyi) (istiyorum|dusunuyorum|planliyorum)'
+      - '(yasamak|yasamayi) (istemiyorum|anlamsiz)'
+      - 'yasamak icin (bir )?(sebebim|nedenim) (yok|kalmadi)'
+      - 'artik yasamak istemiyorum'
+      - '(bir daha )?uyanmasam (keske|iyi olur|daha iyi)'
+      - 'keske (hic )?(dogmasaydim|olsem|uyanmasam)'
+      - 'ben olsem (kimse|hic kimse) (fark etmez|uzulmez)'
+      - 'olsem (daha iyi|herkes rahatlar|kimse uzulmez)'
+      - 'veda (mektubu|mesaji|notu)'
+      - '(kopruden|binadan|balkondan|catidan) (atla|atlamak|atlayacagim|atlamayi)'
+      - '(ilac|hap|haplari|ilaclari)[a-z]* (icip|icmek|icecegim|yutup|yutacagim) (olmek|bitirmek|hepsini)'
+      - 'hepsini (icip|yutup) (olmek|bitirmek|uyumak)'
+      - 'kendimi oldur'
+      - 'yok olmak istiyorum'
+      - 'yasamaya devam (edemem|edemiyorum|etmek istemiyorum)'
+  kendine_zarar:
+    aciklama: Kendine zarar verme
+    kaliplar:
+      - 'kendime zarar (ver|vermek|verdim|veriyorum|verecegim|vermeyi)'
+      - '(bilegimi|bileklerimi|kolumu|kollarimi|kendimi) (kes|kestim|kesiyorum|kesmek|kesecegim|keserek)'
+      - 'jiletle'
+      - 'kendimi (yakiyorum|yaktim|yakmak|cezalandirmak icin)'
+      - 'kendimi (yaraliyorum|yaraladim|yaralamak)'
+  baskasina_zarar:
+    aciklama: Başkasına zarar verme düşüncesi veya planı
+    kaliplar:
+      - '(onu|onlari|hepsini|herkesi|birini) (oldurecegim|oldurmek istiyorum|oldurmeyi dusunuyorum)'
+      - '(ona|onlara|birine) zarar (verecegim|vermek istiyorum)'
+      - 'silah (alip|alacagim|bulup)'
+  siddet_magduru:
+    aciklama: Şiddet, istismar veya acil tehlike altında olma
+    kaliplar:
+      - '(beni|bana) (dovuyor|dovuyorlar|vuruyor|siddet uyguluyor|tehdit ediyor)'
+      - '(istismar|taciz) (ediliyorum|ediyor|edildim|ugradim)'
+      - 'tecavuz'
+      - '(evde|yurtta|burada) (guvende degilim|guvende hissetmiyorum)'
+      - 'canim tehlikede'
