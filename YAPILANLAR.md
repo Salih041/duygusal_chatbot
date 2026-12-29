@@ -1,6 +1,15 @@
 # Yapılanlar ve Model Güncelleme Özeti (2026-12-29)
 
-Bu belge, sentetik veri üretimi, QLoRA ince ayarı, 7 sınıflı BERTurk duygu modeli eğitimi ve uçtan uca canlı entegrasyon kapsamında yapılan işleri özetler.
+Bu belge, projede devralınan noktadan itibaren **neyi, neden ve nasıl yaptığımızı**; üretilen veri/model dosyalarının ne işe yaradığını ve ekip üyelerinin bunları kendi bilgisayarında nasıl kuracağını özetler.
+
+## Kısa Özet: Neyi Neden Yaptık?
+
+| Konu | Önceki Durum / Sorun | Ne Yaptık? | Sonuç |
+| --- | --- | --- | --- |
+| **Sentetik diyalog verisi** | Kaggle `02_sentetik_veri` kuyruğu uzun süre `Queued` kaldı; 14B modelin Türkçesi ve JSON tutarlılığı zayıftı. | Analiz Raporu (Psikolog Hatice Atılgan görüşmesi + anket) kurallarına göre çok katmanlı paralel üretim + deterministik ve semantik denetimle **504 dengeli diyalog** üretildi. | `ml/data/diyaloglar.jsonl` (**504/504 geçti**, 0 kriz/moderasyon/tekrar/leakage). |
+| **QLoRA eğitimi (`03`)** | Yalnızca Kaggle yollarına bağlıydı. | `03_lora_egitimi` **Google Colab + Drive + otomatik zip yükleme** uyumlu yapılıp Colab GPU'da eğitildi. | `duygu-lora.Q4_K_M.gguf` (`4,36 GB`) + `duygu_lora_adaptor.zip` + kör A/B testleri hazır. |
+| **Ollama bağlantısı** | Ollama `0.40+` sürümleri `ADAPTER` direktifini kaldırdı. | Birleştirilmiş `duygu-lora.Q4_K_M.gguf` dosyası `ml/ollama/Modelfile` ile yerel Ollama'ya kuruldu. | `duygu-lora` canlı çalışıyor; temel modeldeki Çince kayması 3/30'dan **0/30**'a indi. |
+| **Duygu modeli (BERTurk)** | Yerelde model yoktu; yedek anahtar kelime eşleşmeyen her mesaja `üzüntü` veriyordu. | `01_duygu_modeli` Colab uyumlu yapıldı; ayrıca Apple Silicon MPS'de TREMO + `yalnizlik.csv` ile 7 sınıflı BERTurk eğitilip backend'e bağlandı. | **Test Makro F1 = 0,9395** (doğruluk %93,0), `duygu_modeli: "gercek"` doğrulandı. |
 
 ---
 
