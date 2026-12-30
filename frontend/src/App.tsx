@@ -172,7 +172,7 @@ function DestekKanallari({ kanallar }: { kanallar?: Kanal[] }) {
     <ul className="kanallar">
       {liste.map((k) => (
         <li key={k.ad}>
-          {k.numara ? <a href={`tel:${k.numara}`} className="numara">{k.numara}</a> : <span className="numara">—</span>}
+          {k.numara ? <a href={`tel:${k.numara.replace(/\s/g, "")}`} className="numara">{k.numara}</a> : <span className="numara">—</span>}
           <div><strong>{k.ad}</strong><span>{k.aciklama}</span></div>
         </li>
       ))}

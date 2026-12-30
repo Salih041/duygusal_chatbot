@@ -11,9 +11,10 @@ kanallar:
   - ad: "ALO 183 Sosyal Destek Hattı"
     numara: "183"
     aciklama: "Aile ve Sosyal Hizmetler Bakanlığı, 7/24 ücretsiz"
-  - ad: "Üniversite Psikolojik Danışma Birimi"
-    numara: ""
-    aciklama: "Mesai saatlerinde ücretsiz ve gizli görüşme (iletişim bilgisi eklenecek)"
+  - ad: "ESOGÜ Psikolojik Danışmanlık ve Rehberlik Birimi"
+    numara: "0222 239 37 50"
+    # Kaynak: sks.ogu.edu.tr/Sayfa/Index/123 (Mediko-Sosyal Merkez, Meşelik). Dahili 1322.
+    aciklama: "Dahili 1322 · psikolojikdestek@ogu.edu.tr · hafta içi 08.00–17.00, ücretsiz ve gizli"
 
 sablonlar:
   intihar:

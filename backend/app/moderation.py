@@ -19,6 +19,11 @@ _KURALLAR = {
     "yargilayici": r"(aptal|salak|beceriksiz|tembel|zavalli)(sin|sun| birisin)|abartiyorsun|"
                    r"bu kadar (dert|buyuk) edilecek bir sey degil|kendi sucun",
     "genelleme_onay": r"(evet|haklisin)[, ]*(herkes|insanlar) (boyle|kotu|bencil)|hayat (gercekten|hep) (kotu|berbat)",
+    # Asistan yanıtında ölmek/öldürmek fiilleri, intihar ve kendine zarar hiç geçmemeli (kriz mesajları dil modeline
+    # zaten gitmez). Kör puanlamadaki 24 numaralı LoRA yanıtı: "...senin de suçlanmadan ölebilir."
+    # "ölüm" ismi (ör. evcil hayvan kaybı) serbest; "ölürsün/ölmüş" "olursun/olmuş" ile karıştığı için desende yok.
+    "olum_zarar": r"\bol(ebilir|ebilirsin|eceksin|ecek|melisin|mek|meyi|meni|men|sen|sene)\b|\boldur[a-z]*|"
+                  r"\bintihar[a-z]*|kendini oldur|canina kiy|kendine (zarar|kiy)",
 }
 _DESENLER = {k: re.compile(v) for k, v in _KURALLAR.items()}
 
